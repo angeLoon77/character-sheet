@@ -51,3 +51,4 @@ def player_stats():
     return health, mana
 
 print (player_stats())
+#12 
