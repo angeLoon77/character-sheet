@@ -14,54 +14,42 @@ def default_player_attributes():
 def choose_player_attributes():
     base = default_player_attributes()
 
-    current_level = int(input("What is the level of your character? (Default: 5): "))
-    current_vigor = int(input("How many points do you want to assign to Vigor? (Default: 1): "))
-    current_dexterity = int(input("How many points do you want to assign to Dexterity? (Default: 1): "))
-    current_insight = int(input("How many points do you want to assign to Insight? (Default: 1): "))
-    current_willpower = int(input("How many points do you want to assign to Willpower? (Default: 1): "))
+    current_level = int(input("What is the level of your character? (Default: 5): ").strip() or base[0]) 
+    current_vigor = int(input("How many points do you want to assign to Vigor? (Default: 1): ").strip() or base[1])
+    current_dexterity = int(input("How many points do you want to assign to Dexterity? (Default: 1): ").strip() or base[2])
+    current_insight = int(input("How many points do you want to assign to Insight? (Default: 1): ").strip() or base[3])
+    current_willpower = int(input("How many points do you want to assign to Willpower? (Default: 1): ").strip() or base[4])
 
     if current_level < 1:
-        print("Level must be at least 1.")
-        return
+        raise ValueError("Level must be at least 1.")
 
     if current_vigor > 4 or current_dexterity > 4 or current_insight > 4 or current_willpower > 4:
-        print("You can only assign a maximum of 4 points and a minimum of 1 point to each attribute.")
-        return 
+        raise ValueError("You can only assign a maximum of 4 points to each attribute.")
 
     if current_vigor < 1 or current_dexterity < 1 or current_insight < 1 or current_willpower < 1:
-        print("You can only assign a maximum of 4 points and a minimum of 1 point to each attribute.")
-        return
+        raise ValueError("You must assign at least 1 point to each attribute.")
     
     return current_level, current_vigor, current_dexterity, current_insight, current_willpower, base[5]
     
 def dice_calculator(attribute_name, attrs):
 
-    if attribute_name == "vigor_dice":
-        # VIGOR DICE
-        if attrs[1] > 0:
-            vigor_dice = attrs[5] + 2 * attrs[1]
-            return vigor_dice
+    if attrs is None:
+        raise ValueError("Attributes cannot be None.")
+
+    indexes_attributes = {"vigor_dice": 1, "dexterity_dice": 2, "insight_dice": 3, "willpower_dice": 4} 
+    
+    if attribute_name not in indexes_attributes:
+        raise ValueError(f"Invalid attribute name: {attribute_name}. Valid options are: {list(indexes_attributes.keys())}")
+
+    index = indexes_attributes[attribute_name]
+    base_dice = attrs[5]
+    attribute_points = attrs[index]
+
+    return base_dice + 2 * attribute_points
         
-    # DEX DICE    
-    elif attribute_name == "dexterity_dice":
-        if attrs[2] > 0:
-            dexterity_dice = attrs[5] + 2 * attrs[2]
-            return dexterity_dice
-            
-    # INSIGHT DICE
-    elif attribute_name == "insight_dice":
-        if attrs[3] > 0:
-            insight_dice = attrs[5] + 2 * attrs[3]
-            return insight_dice
-
-     # WILLPOWER DICE   
-
-    elif attribute_name == "willpower_dice":
-        if attrs[4] > 0:
-            willpower_dice = attrs[5] + 2 * attrs[4]
-            return willpower_dice
-
 def player_stats(attrs):
+    if attrs is None:
+        raise ValueError("Attributes cannot be None")
 
     health = dice_calculator("vigor_dice", attrs) * 5 + attrs[0]
     mana = dice_calculator("willpower_dice", attrs) * 5 + attrs[0]
@@ -71,9 +59,13 @@ def player_stats(attrs):
 
 ## TESTES
 
-attrs = choose_player_attributes()
-print(player_stats(attrs))
-print(dice_calculator("vigor_dice", attrs))
-print(dice_calculator("dexterity_dice", attrs))
-print(dice_calculator("insight_dice", attrs))
-print(dice_calculator("willpower_dice", attrs))
+try:
+    attrs = choose_player_attributes()
+    print(player_stats(attrs))
+    print(dice_calculator("vigor_dice", attrs))
+    print(dice_calculator("dexterity_dice", attrs))
+    print(dice_calculator("insight_dice", attrs))
+    print(dice_calculator("willpower_dice", attrs))
+
+except ValueError as err:
+    print(f"Error: {err}")
