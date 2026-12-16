@@ -1,8 +1,9 @@
 import json
-
+import uuid
 import os 
 from pathlib import Path
-from attributes import player_stats
+from typing import List,Tuple
+
 
 
 FILE=Path(__file__).resolve().parent/"fichas" 
