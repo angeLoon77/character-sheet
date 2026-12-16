@@ -62,8 +62,8 @@ def list_sheets () -> List [Tuple[str,str]]:
     fichas=[]
     for arg in PASTA.glob("*.json"):
         try:
-            dados=json.loads(arg.read_text(encoding="utf-8"))
-            fichas.append((arg.stem,str(dados.get("nome", arg.stem))))
+            data=json.loads(arg.read_text(encoding="utf-8"))
+            fichas.append((arg.stem,str(data.get("nome", arg.stem))))
         except(OSError,json.JSONDecodeError):
             continue
     return sorted(fichas,key=lambda f:f[1].lower())
