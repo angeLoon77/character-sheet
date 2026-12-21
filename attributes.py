@@ -53,9 +53,10 @@ def player_stats(attrs):
 
     health = dice_calculator("vigor_dice", attrs) * 5 + attrs[0]
     mana = dice_calculator("willpower_dice", attrs) * 5 + attrs[0]
+    armor = dice_calculator("dexterity_dice", attrs)
+    magic_armor = dice_calculator("willpower_dice", attrs)
 
-    return health, mana
-
+    return health, mana, armor, magic_armor
 
 ## TESTES
 
