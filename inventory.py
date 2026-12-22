@@ -1,3 +1,5 @@
+Max_Itens=6
+
 class Inventory():
     def __init__(self, items=None):
         if items is None:
@@ -10,6 +12,13 @@ class Inventory():
             raise ValueError("The quantity cannot be less or equal to 0")
 
         name = name.strip().lower()
+
+        free_slots=max(0,Max_Itens - sum(self.items.values()))
+        if quantity > free_slots:
+            raise ValueError(
+                f"Inventory is full:it holds {Max_Itens} itens in total"
+                f"and has room for {free_slots} more.")
+            
 
         self.items[name] = self.items.get(name, 0) + quantity
 
@@ -39,6 +48,10 @@ class Inventory():
     @classmethod
     def from_dict(cls, data):
         return cls(data)
+
+      
+       
+
 
 if __name__ == "__main__":
     inv = Inventory()
